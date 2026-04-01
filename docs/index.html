@@ -48,16 +48,19 @@
             <h2>Шо відправляєте?</h2>
             <div class="field-grid">
               <label class="field">
-                <span>Оголошена вартість</span>
+                <span class="field-label">Оголошена вартість</span>
                 <input id="declaredValue" type="text" inputmode="numeric" />
               </label>
-              <button class="field select-field" type="button" data-screen-target="weights">
-                <span>Фактична вага</span>
-                <strong data-weight-label>Менше 5 кг</strong>
-              </button>
+              <div class="field">
+                <span class="field-label">Фактична вага</span>
+                <button class="select-field select-field-row" type="button" data-screen-target="weights">
+                  <strong data-weight-label>Менше 5 кг</strong>
+                  <span class="caret-down" aria-hidden="true"></span>
+                </button>
+              </div>
             </div>
             <label class="field field-full">
-              <span>Опис посилки</span>
+              <span class="field-label">Опис посилки</span>
               <input id="parcelDescription" type="text" placeholder="Введіть опис" />
             </label>
           </section>
@@ -88,9 +91,9 @@
             <div class="size-panel" data-size-panel="manual">
               <div class="label">Вкажіть розмір посилки</div>
               <div class="manual-grid">
-                <label class="field"><span>Довжина</span><input type="text" inputmode="numeric" placeholder="см" /></label>
-                <label class="field"><span>Ширина</span><input type="text" inputmode="numeric" placeholder="см" /></label>
-                <label class="field"><span>Висота</span><input type="text" inputmode="numeric" placeholder="см" /></label>
+                <label class="field"><span class="field-label">Довжина</span><input type="text" inputmode="numeric" placeholder="см" /></label>
+                <label class="field"><span class="field-label">Ширина</span><input type="text" inputmode="numeric" placeholder="см" /></label>
+                <label class="field"><span class="field-label">Висота</span><input type="text" inputmode="numeric" placeholder="см" /></label>
               </div>
             </div>
           </section>

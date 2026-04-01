@@ -5,624 +5,186 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Epicentr Parcel Locker Prototype</title>
+  <meta name="apple-mobile-web-app-title" content="Epicentr" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F4F6F9" />
+  <title>Epicentr Prototype</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <main class="phone-shell">
-    <section class="phone-screen" aria-label="Epicentr parcel locker shipment flow">
-      <header class="status-bar" aria-label="Статус бар">
+  <main class="app-shell">
+    <section class="app-screen">
+      <header class="status-bar" aria-hidden="true">
         <span class="status-time">4:20</span>
-        <div class="status-icons" aria-hidden="true">
-          <span class="cellular"><i></i><i></i><i></i><i></i></span>
-          <span class="wifi"></span>
-          <span class="battery"><b></b></span>
+        <div class="status-icons">
+          <span class="cell-bars"><i></i><i></i><i></i><i></i></span>
+          <span class="wifi-icon"></span>
+          <span class="battery-icon"><b></b></span>
         </div>
       </header>
 
-      <section class="screen is-active" data-screen="step1">
-        <div class="screen-scroll">
-          <header class="app-header">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
-            </button>
-            <h1>СТВОРИТИ ВІДПРАВЛЕННЯ</h1>
-            <div class="step-badge">1 / 3</div>
-          </header>
+      <section class="page is-active" data-screen="step1">
+        <header class="nav">
+          <button class="nav-back" type="button" data-back aria-label="Назад"></button>
+          <h1>СТВОРИТИ ВІДПРАВЛЕННЯ</h1>
+          <span class="nav-step">1 / 3</span>
+        </header>
 
-          <section class="screen-content">
-            <button class="template-card" type="button" data-screen-target="templatePicker">
-              <span class="template-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="template-card__label" data-template-trigger>Обрати шаблон</span>
-              <span class="chevron" aria-hidden="true"></span>
-            </button>
+        <div class="page-scroll">
+          <button class="template-trigger" type="button" data-screen-target="templates">
+            <span class="template-trigger__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="5" width="7" height="7" rx="1"></rect>
+                <rect x="13" y="5" width="7" height="7" rx="1"></rect>
+                <rect x="4" y="12" width="7" height="7" rx="1"></rect>
+                <rect x="13" y="12" width="7" height="7" rx="1"></rect>
+              </svg>
+            </span>
+            <span class="template-trigger__label" data-template-label>Обрати шаблон</span>
+            <span class="chevron"></span>
+          </button>
 
-            <section class="section">
-              <h2 class="section-title">Шо відправляєте?</h2>
-
-              <div class="field-grid">
-                <label class="field">
-                  <span class="field-label">Оголошена вартість</span>
-                  <input id="declaredValue" class="field-input" type="text" inputmode="numeric" />
-                  <span class="field-error" data-error-for="declaredValue"></span>
-                </label>
-
-                <div class="field">
-                  <span class="field-label">Фактична вага</span>
-                  <button class="field-button" type="button" data-screen-target="weightPicker">
-                    <span data-weight-trigger>Менше 5 кг</span>
-                    <span class="caret" aria-hidden="true"></span>
-                  </button>
-                </div>
-              </div>
-
-              <label class="field field-wide">
-                <span class="field-label">Опис посилки</span>
-                <input id="parcelDescription" class="field-input" type="text" placeholder="Введіть опис" />
-                <span class="field-error" data-error-for="parcelDescription"></span>
+          <section class="block">
+            <h2>Шо відправляєте?</h2>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">Оголошена вартість</span>
+                <input id="declaredValue" type="text" inputmode="numeric" />
               </label>
-            </section>
-
-            <section class="section">
-              <div class="section-headline">
-                <h2 class="section-title">Розмір посилки</h2>
-                <button class="info-button" type="button" aria-label="Інформація" data-open-sheet="infoSheet">i</button>
-              </div>
-
-              <div class="field-label field-label-spaced">Оберіть розмір</div>
-              <div class="segmented-control" role="tablist" aria-label="Розмір посилки">
-                <button class="segment is-active" type="button" role="tab" aria-selected="true" data-size-mode="preset">Типорозмір</button>
-                <button class="segment" type="button" role="tab" aria-selected="false" data-size-mode="manual">Ввести вручну</button>
-              </div>
-
-              <div class="size-mode is-active" data-size-panel="preset">
-                <div class="field-label field-label-spaced">Оберіть розмір посилки</div>
-                <div class="size-grid">
-                  <button class="size-card" type="button" data-size="XS">
-                    <strong>XS</strong>
-                    <span>Документи</span>
-                    <small>до 10 х 10 х 10</small>
-                  </button>
-                  <button class="size-card is-selected" type="button" data-size="S">
-                    <strong>S</strong>
-                    <span>Мала</span>
-                    <small>до 10 х 10 х 10</small>
-                  </button>
-                  <button class="size-card" type="button" data-size="M">
-                    <strong>M</strong>
-                    <span>Середня</span>
-                    <small>до 10 х 10 х 10</small>
-                  </button>
-                  <button class="size-card" type="button" data-size="L">
-                    <strong>L</strong>
-                    <span>Велика</span>
-                    <small>до 10 х 10 х 10</small>
-                  </button>
-                  <button class="size-card" type="button" data-size="XL">
-                    <strong>XL</strong>
-                    <span>Найбільша</span>
-                    <small>до 10 х 10 х 10</small>
-                  </button>
-                  <button class="size-card size-card-scan" type="button" data-screen-target="scan">
-                    <span class="scan-glyph" aria-hidden="true"></span>
-                    <span>Сканувати</span>
-                    <small class="beta-badge">BETA</small>
-                  </button>
-                </div>
-              </div>
-
-              <div class="size-mode" data-size-panel="manual">
-                <div class="field-label field-label-spaced">Вкажіть розмір посилки</div>
-                <div class="manual-grid">
-                  <label class="field">
-                    <span class="field-label">Довжина</span>
-                    <input id="lengthInput" class="field-input" type="text" inputmode="numeric" placeholder="см" />
-                  </label>
-                  <label class="field">
-                    <span class="field-label">Ширина</span>
-                    <input id="widthInput" class="field-input" type="text" inputmode="numeric" placeholder="см" />
-                  </label>
-                  <label class="field">
-                    <span class="field-label">Висота</span>
-                    <input id="heightInput" class="field-input" type="text" inputmode="numeric" placeholder="см" />
-                  </label>
-                </div>
-              </div>
-            </section>
-          </section>
-        </div>
-
-        <footer class="sticky-footer">
-          <button class="primary-button" type="button" data-continue-step1>ПРОДОВЖИТИ</button>
-        </footer>
-      </section>
-
-      <section class="screen" data-screen="templatePicker">
-        <div class="screen-scroll">
-          <header class="app-header">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
-            </button>
-            <h1>ОБРАТИ ШАБЛОН</h1>
-            <div class="app-header-spacer"></div>
-          </header>
-
-          <section class="screen-content">
-            <section class="section section-compact">
-              <div class="template-list">
-                <button class="template-preset is-selected" type="button" data-template="Без шаблону">
-                  <div class="template-preset__main">
-                    <strong>Без шаблону</strong>
-                    <span>Заповнити замовлення вручну</span>
-                  </div>
-                  <span class="template-preset__check" aria-hidden="true"></span>
-                </button>
-
-                <button class="template-preset" type="button" data-template="Одяг, речі">
-                  <div class="template-preset__main">
-                    <strong>Одяг, речі</strong>
-                    <span>Опис посилки, вага до 5 кг, типорозмір S</span>
-                  </div>
-                  <span class="template-preset__check" aria-hidden="true"></span>
-                </button>
-
-                <button class="template-preset" type="button" data-template="Документи">
-                  <div class="template-preset__main">
-                    <strong>Документи</strong>
-                    <span>Мінімальний типорозмір XS</span>
-                  </div>
-                  <span class="template-preset__check" aria-hidden="true"></span>
+              <div class="field">
+                <span class="field-label">Фактична вага</span>
+                <button class="select-field select-field-row" type="button" data-screen-target="weights">
+                  <strong data-weight-label>Менше 5 кг</strong>
+                  <span class="caret-down" aria-hidden="true"></span>
                 </button>
               </div>
-            </section>
-          </section>
-        </div>
-      </section>
-
-      <section class="screen" data-screen="weightPicker">
-        <div class="screen-scroll">
-          <header class="app-header">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
-            </button>
-            <h1>ФАКТИЧНА ВАГА</h1>
-            <div class="app-header-spacer"></div>
-          </header>
-
-          <section class="screen-content">
-            <section class="section section-compact">
-              <div class="selection-list">
-                <button class="selection-option is-selected" type="button" data-weight="Менше 5 кг">
-                  <span>Менше 5 кг</span>
-                  <span class="selection-option__check" aria-hidden="true"></span>
-                </button>
-                <button class="selection-option" type="button" data-weight="5–10 кг">
-                  <span>5–10 кг</span>
-                  <span class="selection-option__check" aria-hidden="true"></span>
-                </button>
-                <button class="selection-option" type="button" data-weight="10–20 кг">
-                  <span>10–20 кг</span>
-                  <span class="selection-option__check" aria-hidden="true"></span>
-                </button>
-                <button class="selection-option" type="button" data-weight="20–30 кг">
-                  <span>20–30 кг</span>
-                  <span class="selection-option__check" aria-hidden="true"></span>
-                </button>
-              </div>
-            </section>
-          </section>
-        </div>
-      </section>
-
-      <section class="screen" data-screen="step2">
-        <div class="screen-scroll">
-          <header class="app-header">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
-            </button>
-            <h1>СТВОРИТИ ВІДПРАВЛЕННЯ</h1>
-            <div class="step-badge">2 / 3</div>
-          </header>
-
-          <section class="screen-content">
-            <section class="section section-compact">
-              <h2 class="section-title">Дані відправника</h2>
-              <label class="field field-stack">
-                <span class="field-label">Номер телефону</span>
-                <input class="field-input" type="text" value="+380993728586" />
-              </label>
-              <label class="field field-stack">
-                <span class="field-label">Ім'я відправника</span>
-                <input class="field-input" type="text" value="Анжеліка" />
-              </label>
-              <label class="field field-stack">
-                <span class="field-label">Прізвище відправника</span>
-                <input class="field-input" type="text" value="Гордєєва" />
-              </label>
-              <label class="field field-stack">
-                <span class="field-label">Email</span>
-                <input class="field-input" type="text" value="email@gmail.com" />
-              </label>
-            </section>
-
-            <section class="section section-compact">
-              <h2 class="section-title">Місце відправлення</h2>
-              <button class="location-card" type="button" data-screen-target="senderLocation">
-                <span class="location-card__icon" aria-hidden="true"></span>
-                <span class="location-card__copy" data-location-text="sender">Оберіть місце відправлення</span>
-                <span class="chevron" aria-hidden="true"></span>
-              </button>
-            </section>
-
-            <section class="section section-compact">
-              <h2 class="section-title">Дані отримувача</h2>
-              <button class="ghost-card" type="button">
-                <span class="ghost-card__icon" aria-hidden="true"></span>
-                <span>ОБРАТИ З КОНТАКТІВ</span>
-              </button>
-
-              <div class="field-label field-label-spaced">Отримувач</div>
-              <div class="segmented-control segmented-control-tight" role="tablist" aria-label="Отримувач">
-                <button class="segment" type="button" role="tab" aria-selected="false" data-recipient="other">Інша особа</button>
-                <button class="segment is-active" type="button" role="tab" aria-selected="true" data-recipient="self">Я отримувач</button>
-              </div>
-
-              <label class="field field-stack">
-                <span class="field-label">Номер телефону</span>
-                <input class="field-input field-input-disabled" type="text" value="+380993728586" disabled />
-              </label>
-              <label class="field field-stack">
-                <span class="field-label">Ім'я отримувача</span>
-                <input class="field-input field-input-disabled" type="text" value="Анжеліка" disabled />
-              </label>
-              <label class="field field-stack">
-                <span class="field-label">Прізвище отримувача</span>
-                <input class="field-input field-input-disabled" type="text" value="Гордєєва" disabled />
-              </label>
-            </section>
-
-            <section class="section section-compact section-bottom-space">
-              <h2 class="section-title">Місце отримання</h2>
-              <button class="location-card" type="button" data-screen-target="receiverLocation">
-                <span class="location-card__icon" aria-hidden="true"></span>
-                <span class="location-card__copy" data-location-text="receiver">Оберіть місце отримання</span>
-                <span class="chevron" aria-hidden="true"></span>
-              </button>
-            </section>
-          </section>
-        </div>
-
-        <footer class="sticky-footer sticky-footer-muted">
-          <button class="primary-button is-disabled" type="button" data-continue-step2 disabled>ПРОДОВЖИТИ</button>
-        </footer>
-      </section>
-
-      <section class="screen" data-screen="senderLocation">
-        <div class="screen-scroll">
-          <header class="app-header app-header-map">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
-            </button>
-            <h1>МІСЦЕ ВІДПРАВЛЕННЯ</h1>
-            <button class="header-link" type="button">На карті</button>
-          </header>
-
-          <section class="screen-content">
-            <label class="search-field">
-              <span class="search-field__icon" aria-hidden="true"></span>
-              <input type="text" placeholder="Пошук" />
+            </div>
+            <label class="field field-full">
+              <span class="field-label">Опис посилки</span>
+              <input id="parcelDescription" type="text" placeholder="Введіть опис" />
             </label>
+          </section>
 
-            <div class="field-label field-label-spaced">Оберіть магазин</div>
-            <div class="segmented-control segmented-control-search" role="tablist" aria-label="Тип магазину">
-              <button class="segment is-active" type="button" role="tab" aria-selected="true">Поштомат</button>
-              <button class="segment" type="button" role="tab" aria-selected="false">Центр видачі замовлень</button>
+          <section class="block">
+            <div class="block-head">
+              <h2>Розмір посилки</h2>
+              <button class="info-circle" type="button">i</button>
+            </div>
+            <div class="label">Оберіть розмір</div>
+            <div class="segmented">
+              <button class="segment is-active" type="button" data-size-mode="preset">Типорозмір</button>
+              <button class="segment" type="button" data-size-mode="manual">Ввести вручну</button>
             </div>
 
-            <div class="pickup-list">
-              <button class="pickup-card" type="button" data-pickup-role="sender" data-pickup-value="Поштомат № 123. Київ, пр-т Степана Бандери, 11-А">
-                <strong>Київ, пр-т Степана Бандери, 11-А</strong>
-                <span>Поштомат № 123 «Епіцентр»</span>
-                <small>Доставимо: 12.03 • Вільних комірок 4</small>
-              </button>
-              <button class="pickup-card" type="button" data-pickup-role="sender" data-pickup-value="Поштомат № 127. Київ, вул. Братиславська, 11">
-                <strong>Київ, вул. Братиславська, 11</strong>
-                <span>Поштомат № 127 «Епіцентр»</span>
-                <small>Доставимо: 12.03 • Вільних комірок 6</small>
-              </button>
-              <button class="pickup-card" type="button" data-pickup-role="sender" data-pickup-value="Поштомат № 131. Київ, вул. Полярна, 20-Д">
-                <strong>Київ, вул. Полярна, 20-Д</strong>
-                <span>Поштомат № 131 «Епіцентр»</span>
-                <small>Доставимо: 13.03 • Вільних комірок 3</small>
-              </button>
+            <div class="size-panel is-active" data-size-panel="preset">
+              <div class="label">Оберіть розмір посилки</div>
+              <div class="size-grid">
+                <button class="size-card" type="button" data-size="XS"><strong>XS</strong><span>Документи</span><small>до 10 х 10 х 10</small></button>
+                <button class="size-card is-selected" type="button" data-size="S"><strong>S</strong><span>Мала</span><small>до 10 х 10 х 10</small></button>
+                <button class="size-card" type="button" data-size="M"><strong>M</strong><span>Середня</span><small>до 10 х 10 х 10</small></button>
+                <button class="size-card" type="button" data-size="L"><strong>L</strong><span>Велика</span><small>до 10 х 10 х 10</small></button>
+                <button class="size-card" type="button" data-size="XL"><strong>XL</strong><span>Найбільша</span><small>до 10 х 10 х 10</small></button>
+                <button class="size-card size-card-scan" type="button"><span class="scan-bag"></span><span>Сканувати</span><small class="beta">BETA</small></button>
+              </div>
+            </div>
+
+            <div class="size-panel" data-size-panel="manual">
+              <div class="label">Вкажіть розмір посилки</div>
+              <div class="manual-grid">
+                <label class="field"><span class="field-label">Довжина</span><input type="text" inputmode="numeric" placeholder="см" /></label>
+                <label class="field"><span class="field-label">Ширина</span><input type="text" inputmode="numeric" placeholder="см" /></label>
+                <label class="field"><span class="field-label">Висота</span><input type="text" inputmode="numeric" placeholder="см" /></label>
+              </div>
             </div>
           </section>
         </div>
 
-        <footer class="sticky-footer sticky-footer-sheet">
-          <button class="primary-button is-disabled" type="button" data-pickup-confirm="sender" disabled>ОБРАТИ</button>
+        <footer class="footer">
+          <button class="cta" type="button" data-screen-target="step2">ПРОДОВЖИТИ</button>
         </footer>
       </section>
 
-      <section class="screen" data-screen="receiverLocation">
-        <div class="screen-scroll">
-          <header class="app-header app-header-map">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
+      <section class="page" data-screen="templates">
+        <header class="nav">
+          <button class="nav-back" type="button" data-back aria-label="Назад"></button>
+          <h1>МОЇ ШАБЛОНИ</h1>
+          <span class="nav-spacer"></span>
+        </header>
+        <div class="page-scroll templates-scroll">
+          <div class="template-list">
+            <button class="template-card-list" type="button" data-template="Продукти харчування">
+              <div class="template-card-list__body">
+                <strong>Київ, вул. Братиславська, 11 (ТЦ "Епіцентр")</strong>
+                <span class="template-meta">Продукти харчування | розмір M</span>
+                <span class="template-row"><i class="pin-icon"></i>м. Київ | Поштомат Nº 3 «Епіцентр»</span>
+                <span class="template-row"><i class="pin-icon"></i>м. Харків | Поштомат Nº 3 «Епіцентр»</span>
+              </div>
+              <span class="dots-icon" aria-hidden="true"></span>
             </button>
-            <h1>МІСЦЕ ОТРИМАННЯ</h1>
-            <button class="header-link" type="button">На карті</button>
-          </header>
-
-          <section class="screen-content">
-            <label class="search-field">
-              <span class="search-field__icon" aria-hidden="true"></span>
-              <input type="text" placeholder="Пошук" />
-            </label>
-
-            <div class="field-label field-label-spaced">Оберіть магазин</div>
-            <div class="segmented-control segmented-control-search" role="tablist" aria-label="Тип магазину">
-              <button class="segment is-active" type="button" role="tab" aria-selected="true">Поштомат</button>
-              <button class="segment" type="button" role="tab" aria-selected="false">Центр видачі замовлень</button>
-            </div>
-
-            <div class="pickup-list">
-              <button class="pickup-card" type="button" data-pickup-role="receiver" data-pickup-value="Поштомат № 245. Київ, вул. Велика Кільцева, 1-Б">
-                <strong>Київ, вул. Велика Кільцева, 1-Б</strong>
-                <span>Поштомат № 245 «Епіцентр»</span>
-                <small>Доставимо: 12.03 • Вільних комірок 5</small>
-              </button>
-              <button class="pickup-card" type="button" data-pickup-role="receiver" data-pickup-value="Поштомат № 246. Київ, вул. Берковецька, 6-В">
-                <strong>Київ, вул. Берковецька, 6-В</strong>
-                <span>Поштомат № 246 «Епіцентр»</span>
-                <small>Доставимо: 12.03 • Вільних комірок 2</small>
-              </button>
-              <button class="pickup-card" type="button" data-pickup-role="receiver" data-pickup-value="Поштомат № 247. Київ, вул. Оноре де Бальзака, 65/1">
-                <strong>Київ, вул. Оноре де Бальзака, 65/1</strong>
-                <span>Поштомат № 247 «Епіцентр»</span>
-                <small>Доставимо: 13.03 • Вільних комірок 7</small>
-              </button>
-            </div>
-          </section>
-        </div>
-
-        <footer class="sticky-footer sticky-footer-sheet">
-          <button class="primary-button is-disabled" type="button" data-pickup-confirm="receiver" disabled>ОБРАТИ</button>
-        </footer>
-      </section>
-
-      <section class="screen" data-screen="step3">
-        <div class="screen-scroll">
-          <header class="app-header">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
+            <button class="template-card-list" type="button" data-template="Шаблон 1">
+              <div class="template-card-list__body">
+                <strong>Шаблон 1</strong>
+                <span class="template-meta">Одяг | розмір M</span>
+                <span class="template-row"><i class="pin-icon"></i>м. Київ | Поштомат Nº 3 «Епіцентр»</span>
+                <span class="template-row"><i class="pin-icon"></i>м. Харків | Поштомат Nº 3 «Епіцентр»</span>
+              </div>
+              <span class="dots-icon" aria-hidden="true"></span>
             </button>
-            <h1>СТВОРИТИ ВІДПРАВЛЕННЯ</h1>
-            <div class="step-badge">3 / 3</div>
-          </header>
-
-          <section class="screen-content">
-            <section class="section section-compact">
-              <h2 class="section-title">Деталі оплати</h2>
-              <div class="field-label">Сплачує доставку</div>
-              <div class="segmented-control segmented-control-tight" role="tablist" aria-label="Платник доставки">
-                <button class="segment is-active" type="button" role="tab" aria-selected="true">Відправник</button>
-                <button class="segment" type="button" role="tab" aria-selected="false">Отримувач</button>
+            <button class="template-card-list" type="button" data-template="Подарунок сестрі">
+              <div class="template-card-list__body">
+                <strong>Подарунок сестрі</strong>
+                <span class="template-meta">Зайчик передав | розмір M</span>
+                <span class="template-row"><i class="pin-icon"></i>м. Київ | Поштомат Nº 3 «Епіцентр»</span>
+                <span class="template-row"><i class="pin-icon"></i>м. Харків | Поштомат Nº 3 «Епіцентр»</span>
               </div>
-            </section>
-
-            <section class="section section-compact">
-              <h2 class="section-title">Додаткові послуги</h2>
-              <div class="toggle-row">
-                <span>Є промокод</span>
-                <button class="switch" type="button" aria-pressed="false"><span></span></button>
-              </div>
-              <div class="toggle-row">
-                <span>Зворотня доставка</span>
-                <button class="switch" type="button" aria-pressed="false"><span></span></button>
-              </div>
-            </section>
-
-            <section class="section section-compact">
-              <h2 class="section-title">Спосіб оплати</h2>
-              <button class="location-card" type="button">
-                <span class="payment-icon" aria-hidden="true"></span>
-                <span class="location-card__copy">Оберіть спосіб оплати</span>
-                <span class="chevron" aria-hidden="true"></span>
-              </button>
-            </section>
-
-            <section class="section section-compact section-bottom-space">
-              <div class="toggle-row">
-                <span>Зберегти шаблон</span>
-                <button class="switch is-on" type="button" aria-pressed="true"><span></span></button>
-              </div>
-              <label class="field field-stack">
-                <span class="field-label">Назва шаблону</span>
-                <input class="field-input" type="text" placeholder="Вкажіть назву шаблону" />
-              </label>
-            </section>
-          </section>
-        </div>
-
-        <footer class="summary-footer">
-          <div class="summary-price">
-            <strong>238 ₴</strong>
-            <small>+ 27 балів</small>
+              <span class="dots-icon" aria-hidden="true"></span>
+            </button>
           </div>
-          <button class="primary-button" type="button" data-screen-target="reviewScreen">СТВОРИТИ ПОСИЛКУ</button>
+        </div>
+        <footer class="footer">
+          <button class="cta cta-disabled" type="button" disabled>ОБРАТИ ШАБЛОН</button>
         </footer>
       </section>
 
-      <section class="screen" data-screen="reviewScreen">
-        <div class="screen-scroll">
-          <header class="app-header">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
-            </button>
-            <h1>ПЕРЕВІРТЕ ВІДПРАВЛЕННЯ</h1>
-            <div class="app-header-spacer"></div>
-          </header>
-
-          <section class="screen-content">
-            <section class="summary-card review-card">
-              <div class="review-line">
-                <span>Шаблон</span>
-                <strong data-review-template>Без шаблону</strong>
-              </div>
-              <div class="review-line">
-                <span>Опис</span>
-                <strong data-review-description>Одяг, речі</strong>
-              </div>
-              <div class="review-line">
-                <span>Вага</span>
-                <strong data-review-weight>Менше 5 кг</strong>
-              </div>
-              <div class="review-line">
-                <span>Розмір</span>
-                <strong data-review-size>S (мала)</strong>
-              </div>
-              <div class="review-line">
-                <span>Відправлення</span>
-                <strong data-review-sender>Поштомат № 123</strong>
-              </div>
-              <div class="review-line">
-                <span>Отримання</span>
-                <strong data-review-location>Поштомат № 245</strong>
-              </div>
-            </section>
-          </section>
-        </div>
-
-        <footer class="sticky-footer">
-          <button class="primary-button" type="button" data-confirm-create>ПІДТВЕРДИТИ</button>
-        </footer>
-      </section>
-
-      <section class="screen screen-scan" data-screen="scan">
-        <div class="screen-scroll">
-          <header class="app-header">
-            <button class="icon-button back-button" type="button" aria-label="Назад" data-back>
-              <span></span>
-            </button>
-            <h1>СКАНУВАТИ</h1>
-            <div class="step-badge">BETA</div>
-          </header>
-
-          <section class="screen-content">
-            <div class="scan-panel">
-              <div class="scan-window">
-                <div class="scan-outline"></div>
-                <div class="scan-box"></div>
-              </div>
-              <p>Наведіть камеру на посилку, щоб визначити типорозмір автоматично.</p>
-            </div>
-
-            <div class="scan-actions">
-              <button class="secondary-button" type="button" data-back>Назад</button>
-              <button class="primary-button" type="button" data-scan-apply>ЗАСТОСУВАТИ S</button>
-            </div>
-          </section>
-        </div>
-      </section>
-
-      <section class="screen" data-screen="success">
-        <div class="screen-scroll">
-          <header class="app-header app-header-success">
-            <div class="app-header-spacer"></div>
-            <h1>ВАША ВІДПРАВКА СТВОРЕНА</h1>
-            <button class="icon-button print-button" type="button" aria-label="Друк">
-              <span class="print-glyph"></span>
-            </button>
-          </header>
-
-          <section class="screen-content success-layout">
-            <section class="success-hero">
-              <div class="success-hero__bar"></div>
-              <div>
-                <h2>ВІДПРАВЛЕННЯ №4262958 СФОРМОВАНО</h2>
-                <p>Про готовність інтернет-замовлення до видачі Вас буде сповіщено у вигляді повідомлення СМС або Viber.</p>
-              </div>
-            </section>
-
-            <button class="primary-button">ПЕРЕЙТИ ДО ОПЛАТИ</button>
-
-            <section class="summary-card">
-              <div class="summary-block">
-                <span class="summary-label">Отримувач</span>
-                <strong>КОВАЛЕНКО ІВАН</strong>
-                <p>+38 (096) 785 64 56</p>
-                <p>kovalenko@gmail.com</p>
-              </div>
-              <div class="summary-block">
-                <span class="summary-label">Доставка</span>
-                <strong>Доставка у поштомат Епіцентр</strong>
-                <p data-location-summary="receiver">Поштомат № 245. Київ, вул. Велика Кільцева, 1-Б</p>
-                <p class="summary-highlight">Доставка впродовж 1-2 днів</p>
-              </div>
-            </section>
-
-            <section class="summary-card">
-              <div class="summary-block">
-                <span class="summary-label">Відправник</span>
-                <strong>КОВАЛЕНКО ІВАН</strong>
-                <p>+38 (096) 785 64 56</p>
-                <p>kovalenko@gmail.com</p>
-              </div>
-              <div class="summary-divider"></div>
-              <div class="summary-block">
-                <span class="summary-label">Опис посилки</span>
-                <strong class="summary-plain" data-summary-description>Одяг, речі</strong>
-              </div>
-              <div class="summary-divider"></div>
-              <div class="summary-block">
-                <span class="summary-label">Розмір посилки</span>
-                <strong class="summary-plain" data-summary-size>S (мала) до 10 х 10 х 10</strong>
-              </div>
-              <div class="summary-divider"></div>
-              <div class="summary-block">
-                <span class="summary-label">Місце відправки</span>
-                <strong>Поштомат Епіцентр</strong>
-                <p data-location-summary="sender">Поштомат № 123. Київ, пр-т Степана Бандери, 11-А</p>
-                <p>23.11.26</p>
-              </div>
-              <div class="summary-divider"></div>
-              <div class="summary-block">
-                <span class="summary-label">Оплата</span>
-                <strong class="summary-plain">Карткою онлайн (не сплачено)</strong>
-              </div>
-            </section>
-
-            <button class="faq-card" type="button">
-              <span>Як отримати замовлення?</span>
-              <span class="faq-chevron" aria-hidden="true"></span>
-            </button>
-          </section>
-        </div>
-      </section>
-
-      <div class="sheet-layer" data-sheet-layer hidden>
-        <button class="sheet-backdrop" type="button" aria-label="Закрити" data-close-sheet></button>
-
-        <section class="bottom-sheet" id="infoSheet" data-sheet>
-          <header class="sheet-header">
-            <div class="sheet-grabber"></div>
-            <h3>Розмір посилки</h3>
-          </header>
-          <div class="sheet-content sheet-copy">
-            <p>Підберіть типорозмір комірки для поштомату або введіть габарити вручну, якщо розмір нестандартний.</p>
-            <ul class="sheet-list">
-              <li>XS — документи та плоскі речі</li>
-              <li>S — маленькі коробки та аксесуари</li>
-              <li>M / L / XL — більші відправлення</li>
-            </ul>
+      <section class="page" data-screen="weights">
+        <header class="nav">
+          <button class="nav-back" type="button" data-back aria-label="Назад"></button>
+          <h1>ФАКТИЧНА ВАГА</h1>
+          <span class="nav-spacer"></span>
+        </header>
+        <div class="page-scroll">
+          <div class="selection-list">
+            <button class="selection-row is-selected" type="button" data-weight="Менше 5 кг">Менше 5 кг</button>
+            <button class="selection-row" type="button" data-weight="5–10 кг">5–10 кг</button>
+            <button class="selection-row" type="button" data-weight="10–20 кг">10–20 кг</button>
+            <button class="selection-row" type="button" data-weight="20–30 кг">20–30 кг</button>
           </div>
-        </section>
+        </div>
+      </section>
 
-      </div>
+      <section class="page" data-screen="step2">
+        <header class="nav">
+          <button class="nav-back" type="button" data-back aria-label="Назад"></button>
+          <h1>СТВОРИТИ ВІДПРАВЛЕННЯ</h1>
+          <span class="nav-step">2 / 3</span>
+        </header>
+        <div class="page-scroll">
+          <section class="block">
+            <h2>Дані відправника</h2>
+            <label class="field field-full"><span>Номер телефону</span><input type="text" value="+380993728586" /></label>
+            <label class="field field-full"><span>Ім'я відправника</span><input type="text" value="Анжеліка" /></label>
+            <label class="field field-full"><span>Прізвище відправника</span><input type="text" value="Гордєєва" /></label>
+          </section>
+        </div>
+        <footer class="footer">
+          <button class="cta" type="button">ПРОДОВЖИТИ</button>
+        </footer>
+      </section>
 
       <div class="home-indicator" aria-hidden="true"></div>
     </section>
